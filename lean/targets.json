@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261206-165902-3BA2-DDMOGMinimumOrnamentCycleLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Given positive integers $p$ and $s$, determine the smallest common length $L$ for which $p$ vertex-disjoint directed $L$-cycles form an ornament with exactly $s$ attachment vertices on some finite difference distance magic oriented base. Determine whether any positive pair has no feasible length.",
+          "title": "Minimum directed cycle length in an ornament",
+          "value": "The target specifies a numerical answer for each pair of positive parameters through an executable search, and requires both attainment and exclusion of every shorter length."
+        },
+        "zh": {
+          "statement": "给定正整数 $p$ 和 $s$，求最小的公共环长 $L$，使 $p$ 个顶点两两不交的有向 $L$ 环能在某个有限差分距离魔术有向基图上组成恰有 $s$ 个附接顶点的饰图。同时判定是否有正整数对 $(p,s)$ 无可行环长。",
+          "title": "组成饰图所需的最短有向圈长度",
+          "value": "目标用可执行搜索给出每对正整数参数对应的具体环长，并要求达到该环长且排除所有更短的环长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "Question 1.10 and Definitions 1.4–1.5",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose the two-parameter problem in Question 1.10. Proposition 2.5 and Corollary 2.6 give length four for every positive cycle count at one attachment. Corollaries 2.3 and 2.9 give additional exact cases, and Proposition 2.7 gives a construction with six squares. TrureTuring at commit 5946c2135a8058501e3e5253290a7f766ae1443c contains classifications with specified attachment or cycle counts, including the diagonal p = s. The bounded-search statement here covers all positive inputs.",
+        "revision": "bd119623d5a7c641328effaf0cd9b52dc90a7957",
+        "sha256": "3f1b9ca593657199cad4382a133622d0da75bebd049a62288fc24cb6898030a9"
+      },
+      "state": "preparing",
+      "target_digest": "deb4c972cfc8d64d5116b0a6cf316186e1eb29f070e6b00aeb6d1280bb8c6e6f"
+    }
+  }
 }
