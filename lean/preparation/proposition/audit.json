@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero p or s lies outside Question 1.10. The guards still include p = 1 and s = 1.",
+      "clause": "positive-parameters",
+      "conclusion": "For each such pair the target evaluates a proposed common length and requires attainment and leastness.",
+      "definitions": "p counts the directed cycles and s counts distinct attachment vertices on the base.",
+      "dependencies": "Question 1.10, Proposition 2.5 and Corollary 2.6 of arXiv:2611.10196v1.",
+      "hypotheses": "Every positive p and every positive s are quantified independently.",
+      "nonvacuity": "The positive domain contains (1,1). Proposition 2.5 and Corollary 2.6 give minimum 4 for every positive p when s = 1.",
+      "quantifiers": "Question 1.10 says “Given positive integers p and s” and fixes both inputs before L is minimized. The two universal natural-number binders and strict positivity premises cover precisely those ordered pairs.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher pose the all-positive-pair question. Question 1.9 holds L and s fixed and varies p.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At L = 3 the two neighbors remain distinct. For a permutation of pL offsets all three indices lie inside the list, so getD 0 is unreachable.",
+      "clause": "disjoint-cycles",
+      "conclusion": "The vertices are exactly the pL indexed positions, with the same L in every block and no internal arcs between blocks.",
+      "definitions": "The p consecutive blocks of size L in cycleEntries are directed cycles with arcs from each position to its cyclic successor. The quotient i / L selects the block and i % L selects the position. Every union of p directed L-cycles can be indexed this way.",
+      "dependencies": "Section 1.1, Question 1.10, the paragraph following it and the pinned List operations.",
+      "hypotheses": "Section 1.1 fixes finite simple graphs and the paragraph after Question 1.10 says “Since all cycles have at least 3 vertices”. The guard 3 ≤ L gives distinct predecessor and successor and excludes loops and opposite arcs.",
+      "nonvacuity": "Theorem 1.6 gives a triangle instance at (p,s)=(4,2). The admissible lengths include the square witnesses of Corollary 2.6.",
+      "quantifiers": "For each candidate length L, a feasible instance consists of some finite base order n and one labeling across all p cycles.",
+      "scope_and_credit": "This is the directed-cycle family posed by the paper. Its separate Question 1.11 permits other ornament shapes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When s > 0 a required positive site label forces n ≥ 1. The natural-number witness type therefore leaves the positive-parameter graph domain intact.",
+      "clause": "label-block",
+      "conclusion": "The witness has exactly the two required consecutive label blocks and yields a joined bijective labeling.",
+      "definitions": "Definition 1.5 requires “there exists a bijective labeling” with h taking values in \\{n+1,\\cdots,n+|V(H)|\\}. Subtract n from these labels to get a permutation of 1 through pL. Conversely the offsets uniquely give labels n+b, disjoint from base labels 1 through n.",
+      "dependencies": "Definitions 1.2 and 1.5. The equivalence uses List.Perm and the length pL of List.range' 1 (p * L).",
+      "hypotheses": "The base already has a consecutive DDM labeling under Definition 1.2. Any DDM base with the required order works for a balanced table, including the edgeless simple base of that order.",
+      "nonvacuity": "The finite edgeless base with label i at vertex i exists at each positive order and has every internal weight zero.",
+      "quantifiers": "One permutation gives labels for all pL vertices simultaneously. The base order is existential because Question 1.10 specifies no base or order.",
+      "scope_and_credit": "The consecutive label convention belongs to Definition 1.5. Using offsets is the presentation of the Lean target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative weights are retained. A zero weight needs no cross-arc. A valid directed cycle with distinct predecessor and successor labels has nonzero internal weight.",
+      "clause": "signed-cycle-weight",
+      "conclusion": "The second entry is precisely the internal signed vertex weight. The first is the offset used to reconstruct its label for base contributions.",
+      "definitions": "Definition 1.1 specifies that the incoming neighborhood supplies the positive sum and the outgoing neighborhood the negative sum. Each directed cycle vertex has exactly one of each, giving (n + bpred) − (n + bsucc) in ℤ. This equals the difference of the offsets.",
+      "dependencies": "Definition 1.1, block indexing in cycleEntries, and the permutation established in Feasible.",
+      "hypotheses": "The block bijection and L ≥ 3 ensure distinct valid neighbors. Casting to ℤ precedes subtraction.",
+      "nonvacuity": "A cyclic row of offsets (1,3,2,4) gives weights (1,−1,−1,1), illustrating the two signs.",
+      "quantifiers": "The weight is computed once at every indexed cycle vertex.",
+      "scope_and_credit": "The sign convention is that of the source definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero magnitudes contribute no site. Both signs use the same base label. The bound a ≤ n is inclusive and allows attachment at the largest base label.",
+      "clause": "distinct-attachment-sites",
+      "conclusion": "The exact equality sites.length = s counts occupied base vertices, including a single count when many cycle vertices share a magnitude.",
+      "definitions": "Definition 1.4 supplies the weighted-sum arcs. At shift zero a vertex with weight +a has an outgoing arc to base label a and a vertex with weight −a has an incoming arc from base label a. Definition 1.5 says “exactly $s$ vertices” of the base are adjacent to the ornament. The absolute values, zero filter and deduplication implement this set.",
+      "dependencies": "Definition 1.4 with k = 0 as used in Definition 1.5. The list of sites is reused by Feasible and feasibleLength.",
+      "hypotheses": "The label a must exist among 1 through n. Base and cycle vertices are disjoint, and every cycle vertex receives at most the single prescribed cross-arc.",
+      "nonvacuity": "The row (1,3,2,4) uses only magnitude 1, with base order 1 available.",
+      "quantifiers": "Every occurring nonzero magnitude a identifies one base site. The length test counts all such sites exactly once.",
+      "scope_and_credit": "The original problem uses the unshifted attachment operation. The more general arc-set construction in Definition 4.1 is a separate scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the two sign classes coincide. A magnitude absent at both signs gives two empty sums. An occurring magnitude present on just one side fails because cycle labels are strictly positive.",
+      "clause": "weighted-join-balance",
+      "conclusion": "These site equations are necessary for the joined labeling to be DDM, since the original base weights and the joined magic constant are zero. They are sufficient by zero weights at the cycle vertices, balanced base increments and the combined bijection.",
+      "definitions": "labelSum filters entries by the signed integer weight and sums their full labels n+b. Theorem 1.7 gives the matching magnitude bound and equal sums of h(v) over opposite weight classes. The prescribed cross-arcs give a base increment +Σ_{w=+a}h − Σ_{w=−a}h, while cancelling the internal weight at each ornament vertex.",
+      "dependencies": "Definitions 1.1, 1.2, 1.4, 1.5 and Theorem 1.7. The necessity argument follows from the explicit arc rule and product cancellation.",
+      "hypotheses": "Every finite nonempty DDM graph with positive labels has magic constant zero. The sum of each vertex weight times its label vanishes because each arc contributes the same endpoint-label product once with each sign. The positive sum of labels forces the constant to be zero.",
+      "nonvacuity": "At n = 1 the example row (1,3,2,4) gives opposite-sign full label sums 7 and 7.",
+      "quantifiers": "Feasible requires this condition at every occurring positive magnitude a, using the same n and permutation at all sites.",
+      "scope_and_credit": "Theorem 1.7 is the source's sufficient criterion. The necessity argument explains the exact encoded feasibility predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness at length 4s is included. At s = 1, the range is exactly [3,4]. Out-of-domain lengths and parameters do not enter the correctness assertion.",
+      "clause": "bounded-search",
+      "conclusion": "For each tested length the Boolean is true precisely when Feasible holds. The range includes a witness for all positive p,s. A length above the range cannot improve its first feasible member.",
+      "definitions": "List.permutations.any enumerates all labelings. The Bool tests compare the same site count, a ≤ n and equal signed sums as Feasible. List.range (m*m+1) includes both endpoints, while List.range' 3 (4*s−2) has last element 4s for s > 0.",
+      "dependencies": "The algebraic base bound and 4s construction are checked in the accompanying written argument. The target's computation imports Mathlib only, with no TrureTuring declarations.",
+      "hypotheses": "For a fixed permutation with m = pL, each equality is (c₊−c₋)n = S₋−S₊, with S the sums of offsets and c the counts for each sign. Each S is between 0 and m². A nonzero coefficient gives n ≤ m² for any solution. If every coefficient vanishes, use n = m², since n enters only through the site bound and all magnitudes are ≤ m−1.",
+      "nonvacuity": "For a 4s-cycle, use zigzag x₀,…,xₛ₋₁ = 1,s,2,s−1,… and xⱼ₊ₛ = 2s+1−xⱼ, with cyclic indices modulo 2s. Set offsets at 2j and 2j+1 to xⱼ and 4s+1−x₋ⱼ. Reflection i↦1−i preserves the weight and pairs offsets summing to 4s+1. Rotation by 2s reverses the weight and pairs the sign classes bijectively. The first s−1 differences have magnitudes s−1 through 1, and the next lies in [s,2s−1], giving exactly s magnitudes. Translate the row by 4sc for each block c and set n = 2s−1. Each class keeps equal counts and sums across the two signs.",
+      "quantifiers": "The outer search checks each L from 3 through 4s for every positive pair. The inner feasibleLength checks every permutation of the pL offsets and some common base order in 0 through (pL)^2.",
+      "scope_and_credit": "The bounds specify a proposed uniform numerical algorithm for Question 1.10. The bounded-search argument and 4s construction are implementation material supplied for this registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K is unrestricted above, including K > 4s. The paper's minimum 4 for s = 1 and minimum 3 at (4,2) are consistent with the target.",
+      "clause": "attainment-and-leastness",
+      "conclusion": "The target asks for correctness of the specified exact answer on the full domain, yielding both a feasible ornament at the returned length and exclusion of every shorter one.",
+      "definitions": "Question 1.10 asks “what is the minimal value of $L$”. The Option result computes a specific value. Its some case states attainment and the universal lower bound. Its none case is False for positive p,s, consistent with the explicit 4s construction.",
+      "dependencies": "Question 1.10, finite-search completeness, the all-pair construction and the exact target proposition wishpool_target_prop.",
+      "hypotheses": "Each competing K is subject to precisely the same Feasible predicate, with K ≥ 3, arbitrary base order and a bijective labeling.",
+      "nonvacuity": "Lean 4.35.0 evaluates the submitted examples at (1,1), (1,2) and (2,1) to some 4, some 8 and some 4. The written 4s construction supplies arbitrary inputs.",
+      "quantifiers": "With p and s fixed at any positive values, a returned length L must satisfy Feasible and the lower bound against every natural K satisfying Feasible.",
+      "scope_and_credit": "The paper gives exact special cases including (4,3) and (4,4). The fixed TrureTuring classifications examined have restricted s or p, including the p=s diagonal.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5888a257c6938b2d00bec4e1d8bfbfe550f0f22f1a9ab706a7e051e682d2b818",
+  "repository": "lean4human/L4H-20261206-165902-3BA2-DDMOGMinimumOrnamentCycleLength",
+  "reviewer_operation": "site-review-7mF8Y48gesByQ5u1CphD8120EPUIrMDmCYC3crR4Ztc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Given positive integers $p$ and $s$, what is the minimal value of $L$ such that $p\\overset{\\rightarrow}{C_{L}}$ is an $s$-node ornament? The anchors map the frozen paraphrase back to that question, the text following it, Definitions 1.1, 1.2, 1.4 and 1.5, and Theorem 1.7. The audit covers the full parameter domain, the directed simple cycles and label domains, the unshifted join and exact number of occupied sites, the necessary and sufficient balance conditions, and the attained minimum. The finite search computes a candidate under independently checked bounds and still quantifies over all feasible competitors. The explicit 4s construction accounts for the question's implicit existence issue. The cited fixed-source special cases remain credited in their own scopes.",
+  "source_digest": "3f1b9ca593657199cad4382a133622d0da75bebd049a62288fc24cb6898030a9",
+  "target_id": "proposition"
+}
