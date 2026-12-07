@@ -24,6 +24,30 @@
           "value": "目标用可执行搜索给出每对正整数参数对应的具体环长，并要求达到该环长且排除所有更短的环长。"
         }
       },
+      "review": {
+        "boundary_cases": "s = 1 and p = 1 are included. n = 0 cannot satisfy a positive occupied-site count. The predecessor and successor are distinct and their getD fallbacks are unreachable on legal permutations. L = 4s and n = m² are included in the search, while the minimality quantifier ranges over all feasible lengths.",
+        "correspondence": {
+          "conclusion": "The claimed algorithm returns a concrete least L at each positive pair, proves that L is attained and compares it to every feasible K. The written construction makes the none branch impossible.",
+          "correspondence": "Index cycles by equal blocks, encode labels as offsets, cancel n in internal weights and recover it in the two sign-class sums. At each nonzero magnitude the base label is prescribed, and its weight is zero exactly under the corresponding equality. The finite search keeps every attainable minimum using the affine base bound and a feasible 4s-cycle length.",
+          "definitions": "Definitions 1.1 and 1.2 give signed weights and consecutive DDM labels. Definitions 1.4 and 1.5 give the unshifted weighted sum, the disjoint labeling blocks and the exact attachment-site count. Theorem 1.7 supplies the site balance criterion.",
+          "hypotheses": "p and s are arbitrary positive integers, L is at least 3 by the finite simple oriented-cycle convention, and the base is existential with a consecutive DDM labeling. Only ornaments consisting of p vertex-disjoint directed L-cycles are searched.",
+          "reviewer": "site-review-7mF8Y48gesByQ5u1CphD8120EPUIrMDmCYC3crR4Ztc",
+          "scope": "Question 1.10 under Definitions 1.4–1.5. The question varies L at fixed p,s and uses an unshifted join. The original paper supplies some exact cases and constructions, including Proposition 2.5, Corollary 2.6 and Corollaries 2.3 and 2.9.",
+          "source_statement": "Given positive integers $p$ and $s$, what is the minimal value of $L$ such that $p\\overset{\\rightarrow}{C_{L}}$ is an $s$-node ornament? Question 1.10, arXiv:2611.10196v1, Section 1.2."
+        },
+        "dependencies": "arXiv:2611.10196v1, the frozen manuscript and target, Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The source correspondence uses the graph-to-list equivalence and the written construction and affine bound. Upstream TrureTuring files are contextual restricted results.",
+        "domains": "Natural cycle count, attachment count, candidate cycle length and base order. Positive p and s and L ≥ 3 on the proposition's domain. Integer weights and natural positive label sums. Permutations of exactly pL consecutive offsets.",
+        "evidence": {
+          "audit_sha256": "67b4419e635e92949a5f4573c59e244726a19f9f26875dfb5cd46925193de9e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5888a257c6938b2d00bec4e1d8bfbfe550f0f22f1a9ab706a7e051e682d2b818"
+        },
+        "nonvacuity": "The fixed-paper s = 1 witnesses and the supplied reflected and half-turned 4s rows demonstrate feasibility. The target elaborates in the pinned Lean environment and the small evaluations replay.",
+        "preparer": "site-publication-bd119623d5a7c641328effaf0cd9b52dc90a7957",
+        "reviewer": "site-review-7mF8Y48gesByQ5u1CphD8120EPUIrMDmCYC3crR4Ztc",
+        "source_sha256": "3f1b9ca593657199cad4382a133622d0da75bebd049a62288fc24cb6898030a9",
+        "target_digest": "deb4c972cfc8d64d5116b0a6cf316186e1eb29f070e6b00aeb6d1280bb8c6e6f"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "bd119623d5a7c641328effaf0cd9b52dc90a7957",
         "sha256": "3f1b9ca593657199cad4382a133622d0da75bebd049a62288fc24cb6898030a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "deb4c972cfc8d64d5116b0a6cf316186e1eb29f070e6b00aeb6d1280bb8c6e6f"
     }
   }
