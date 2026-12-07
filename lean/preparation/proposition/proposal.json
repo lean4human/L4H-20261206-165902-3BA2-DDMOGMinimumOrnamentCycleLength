@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Given positive integers $p$ and $s$",
+      "id": "positive-parameters",
+      "lean_fragment": "∀ p s : ℕ, 0 < p → 0 < s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p$ vertex-disjoint directed $L$-cycles",
+      "id": "disjoint-cycles",
+      "lean_fragment": "3 ≤ L ∧ ∃ (n : ℕ) (offsets : List ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cycle vertices use $n+1,\\ldots,n+pL$ bijectively.",
+      "id": "label-block",
+      "lean_fragment": "offsets.Perm (List.range' 1 (p * L))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cycle vertex has weight equal to its predecessor label minus its successor label.",
+      "id": "signed-cycle-weight",
+      "lean_fragment": "(offsets[i]?.getD 0, incoming - outgoing)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each nonzero weight attaches to the base vertex labeled by its absolute value.",
+      "id": "distinct-attachment-sites",
+      "lean_fragment": "((entries.map fun entry => entry.2.natAbs).filter (· != 0)).eraseDups",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The magnitude must be at most $n$, and at each magnitude the sums of the cycle labels at the two signs must agree.",
+      "id": "weighted-join-balance",
+      "lean_fragment": "a ≤ n ∧\n    DDMOGMinimumOrnamentCycleLength.labelSum n entries a =\n      DDMOGMinimumOrnamentCycleLength.labelSum n entries (-(a : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target tests an explicit bounded search",
+      "id": "bounded-search",
+      "lean_fragment": "(List.range' 3 (4 * s - 2)).find? (DDMOGMinimumOrnamentCycleLength.feasibleLength p s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "return an attained length and exclude every shorter length.",
+      "id": "attainment-and-leastness",
+      "lean_fragment": "DDMOGMinimumOrnamentCycleLength.Feasible p s L ∧\n        ∀ K : ℕ, DDMOGMinimumOrnamentCycleLength.Feasible p s K → L ≤ K",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bd119623d5a7c641328effaf0cd9b52dc90a7957",
+  "reading": {
+    "en": {
+      "contribution": "The registered target specifies an executable answer and requires attainment and a lower bound against every competing common cycle length for every positive input pair.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher pose Question 1.10 in arXiv:2611.10196v1 and settle representative special cases. The Lean registration encodes that question by exact finite search.",
+      "motivation": "Question 1.10 reverses the length and count roles of Question 1.9. With the cycle count and the number of attachment sites prescribed, it asks how short the common length can be.",
+      "statement": "Given positive integers $p$ and $s$, determine the smallest common length $L$ for which $p$ vertex-disjoint directed $L$-cycles form an ornament with exactly $s$ attachment vertices on some finite difference distance magic oriented base. Determine whether any positive pair has no feasible length.",
+      "title": "Minimum directed cycle length in an ornament"
+    },
+    "zh": {
+      "contribution": "冻结命题规定一个可执行的数值答案，并要求对每对正参数验证该长度可达到且不超过任何可行公共圈长。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 和 Zach Wilcher 在 arXiv:2611.10196v1 提出第 1.10 题并给出若干特例。有限搜索是本次 Lean 登记采用的表述。",
+      "motivation": "第 1.10 题固定有向圈数与附接顶点数，求形成相应饰图所需的最短公共圈长。",
+      "statement": "给定正整数 $p$ 和 $s$，求最小的公共环长 $L$，使 $p$ 个顶点两两不交的有向 $L$ 环能在某个有限差分距离魔术有向基图上组成恰有 $s$ 个附接顶点的饰图。同时判定是否有正整数对 $(p,s)$ 无可行环长。",
+      "title": "组成饰图所需的最短有向圈长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261206-165902-3BA2-DDMOGMinimumOrnamentCycleLength",
+  "review_scope": {
+    "boundary_cases": "s = 1 and p = 1 are included. n = 0 cannot satisfy a positive occupied-site count. The predecessor and successor are distinct and their getD fallbacks are unreachable on legal permutations. L = 4s and n = m² are included in the search, while the minimality quantifier ranges over all feasible lengths.",
+    "correspondence": {
+      "conclusion": "The claimed algorithm returns a concrete least L at each positive pair, proves that L is attained and compares it to every feasible K. The written construction makes the none branch impossible.",
+      "correspondence": "Index cycles by equal blocks, encode labels as offsets, cancel n in internal weights and recover it in the two sign-class sums. At each nonzero magnitude the base label is prescribed, and its weight is zero exactly under the corresponding equality. The finite search keeps every attainable minimum using the affine base bound and a feasible 4s-cycle length.",
+      "definitions": "Definitions 1.1 and 1.2 give signed weights and consecutive DDM labels. Definitions 1.4 and 1.5 give the unshifted weighted sum, the disjoint labeling blocks and the exact attachment-site count. Theorem 1.7 supplies the site balance criterion.",
+      "hypotheses": "p and s are arbitrary positive integers, L is at least 3 by the finite simple oriented-cycle convention, and the base is existential with a consecutive DDM labeling. Only ornaments consisting of p vertex-disjoint directed L-cycles are searched.",
+      "reviewer": "site-review-7mF8Y48gesByQ5u1CphD8120EPUIrMDmCYC3crR4Ztc",
+      "scope": "Question 1.10 under Definitions 1.4–1.5. The question varies L at fixed p,s and uses an unshifted join. The original paper supplies some exact cases and constructions, including Proposition 2.5, Corollary 2.6 and Corollaries 2.3 and 2.9.",
+      "source_statement": "Given positive integers $p$ and $s$, what is the minimal value of $L$ such that $p\\overset{\\rightarrow}{C_{L}}$ is an $s$-node ornament? Question 1.10, arXiv:2611.10196v1, Section 1.2."
+    },
+    "dependencies": "arXiv:2611.10196v1, the frozen manuscript and target, Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The source correspondence uses the graph-to-list equivalence and the written construction and affine bound. Upstream TrureTuring files are contextual restricted results.",
+    "domains": "Natural cycle count, attachment count, candidate cycle length and base order. Positive p and s and L ≥ 3 on the proposition's domain. Integer weights and natural positive label sums. Permutations of exactly pL consecutive offsets.",
+    "nonvacuity": "The fixed-paper s = 1 witnesses and the supplied reflected and half-turned 4s rows demonstrate feasibility. The target elaborates in the pinned Lean environment and the small evaluations replay.",
+    "preparer": "site-publication-bd119623d5a7c641328effaf0cd9b52dc90a7957",
+    "reviewer": "site-review-7mF8Y48gesByQ5u1CphD8120EPUIrMDmCYC3crR4Ztc",
+    "source_sha256": "3f1b9ca593657199cad4382a133622d0da75bebd049a62288fc24cb6898030a9",
+    "target_digest": "deb4c972cfc8d64d5116b0a6cf316186e1eb29f070e6b00aeb6d1280bb8c6e6f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "Question 1.10 and Definitions 1.4–1.5",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose the two-parameter problem in Question 1.10. Proposition 2.5 and Corollary 2.6 give length four for every positive cycle count at one attachment. Corollaries 2.3 and 2.9 give additional exact cases, and Proposition 2.7 gives a construction with six squares. TrureTuring at commit 5946c2135a8058501e3e5253290a7f766ae1443c contains classifications with specified attachment or cycle counts, including the diagonal p = s. The bounded-search statement here covers all positive inputs.",
+    "revision": "bd119623d5a7c641328effaf0cd9b52dc90a7957",
+    "sha256": "3f1b9ca593657199cad4382a133622d0da75bebd049a62288fc24cb6898030a9"
+  },
+  "source_digest": "3f1b9ca593657199cad4382a133622d0da75bebd049a62288fc24cb6898030a9",
+  "sources": {
+    "README.md": {
+      "sha256": "3f1b9ca593657199cad4382a133622d0da75bebd049a62288fc24cb6898030a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The label offset from the base order at a cycle vertex and its internal weight. -/\ndef DDMOGMinimumOrnamentCycleLength.cycleEntries (L : ℕ) (offsets : List ℕ) : List (ℕ × ℤ) :=\n  (List.range offsets.length).map fun i =>\n    let start := (i / L) * L\n    let position := i % L\n    let predecessor := start + (position + L - 1) % L\n    let successor := start + (position + 1) % L\n    let incoming : ℤ := offsets[predecessor]?.getD 0\n    let outgoing : ℤ := offsets[successor]?.getD 0\n    (offsets[i]?.getD 0, incoming - outgoing)\n\n/-- Each distinct positive weight magnitude uses the base vertex with that label. -/\ndef DDMOGMinimumOrnamentCycleLength.attachmentLabels (entries : List (ℕ × ℤ)) : List ℕ :=\n  ((entries.map fun entry => entry.2.natAbs).filter (· != 0)).eraseDups\n\ndef DDMOGMinimumOrnamentCycleLength.labelSum (n : ℕ) (entries : List (ℕ × ℤ)) (weight : ℤ) : ℕ :=\n  ((entries.filter fun entry => entry.2 == weight).map fun entry => n + entry.1).sum\n\ndef DDMOGMinimumOrnamentCycleLength.balancedAt (n : ℕ) (entries : List (ℕ × ℤ)) (a : ℕ) : Prop :=\n  a ≤ n ∧\n    DDMOGMinimumOrnamentCycleLength.labelSum n entries a =\n      DDMOGMinimumOrnamentCycleLength.labelSum n entries (-(a : ℤ))\n\n/-- The unshifted weighted join is DDM precisely under these local conditions.\nAny base order can be realized by an edgeless DDM base, with labels 1 through n. -/\ndef DDMOGMinimumOrnamentCycleLength.Feasible (p s L : ℕ) : Prop :=\n  3 ≤ L ∧ ∃ (n : ℕ) (offsets : List ℕ),\n    offsets.Perm (List.range' 1 (p * L)) ∧\n      let entries := DDMOGMinimumOrnamentCycleLength.cycleEntries L offsets\n      let sites := DDMOGMinimumOrnamentCycleLength.attachmentLabels entries\n      sites.length = s ∧ ∀ a ∈ sites, DDMOGMinimumOrnamentCycleLength.balancedAt n entries a\n\n/-- At a fixed length, enumerate the permutations of the offsets. For each\npermutation, the balance equations are affine in the base order. The search\nthrough base orders 0 through (p * L)^2 includes a witness whenever one exists. -/\ndef DDMOGMinimumOrnamentCycleLength.feasibleLength (p s L : ℕ) : Bool :=\n  let m := p * L\n  (List.range' 1 m).permutations.any fun offsets =>\n    let entries := DDMOGMinimumOrnamentCycleLength.cycleEntries L offsets\n    let sites := DDMOGMinimumOrnamentCycleLength.attachmentLabels entries\n    sites.length == s &&\n      (List.range (m * m + 1)).any fun n =>\n        sites.all fun a =>\n          decide (a ≤ n) &&\n            (DDMOGMinimumOrnamentCycleLength.labelSum n entries a ==\n              DDMOGMinimumOrnamentCycleLength.labelSum n entries (-(a : ℤ)))\n\n/-- Search lengths 3 through 4 * s, in increasing order. -/\ndef DDMOGMinimumOrnamentCycleLength.leastCycleLength (p s : ℕ) : Option ℕ :=\n  (List.range' 3 (4 * s - 2)).find? (DDMOGMinimumOrnamentCycleLength.feasibleLength p s)\n\n/-- For every pair of positive parameters the search returns a length, it is\nattained, and every feasible common cycle length is at least that length. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p s : ℕ, 0 < p → 0 < s →\n    match DDMOGMinimumOrnamentCycleLength.leastCycleLength p s with\n    | none => False\n    | some L =>\n      DDMOGMinimumOrnamentCycleLength.Feasible p s L ∧\n        ∀ K : ℕ, DDMOGMinimumOrnamentCycleLength.Feasible p s K → L ≤ K\n",
+    "state": "preparing",
+    "target_digest": "deb4c972cfc8d64d5116b0a6cf316186e1eb29f070e6b00aeb6d1280bb8c6e6f"
+  },
+  "target_id": "proposition"
+}
